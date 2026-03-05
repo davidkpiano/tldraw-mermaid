@@ -260,6 +260,11 @@ export function renderGraphToTldraw(
 	editor.createShapes(shapes);
 	editor.createBindings(bindings);
 
+	// Group all shapes and select the group
+	const shapeIds = shapes.map((s) => s.id!);
+	editor.select(...shapeIds);
+	editor.groupShapes(editor.getSelectedShapeIds());
+
 	// Zoom to fit
 	editor.zoomToFit({ animation: { duration: 300 } });
 }

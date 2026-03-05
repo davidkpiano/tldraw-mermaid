@@ -167,6 +167,12 @@ export function renderSequenceToTldraw(editor: Editor, graph: Graph) {
 
 	editor.createShapes(shapes);
 	if (bindings.length) editor.createBindings(bindings);
+
+	// Group all shapes and select the group
+	const shapeIds = shapes.map((s) => s.id!);
+	editor.select(...shapeIds);
+	editor.groupShapes(editor.getSelectedShapeIds());
+
 	editor.zoomToFit({ animation: { duration: 300 } });
 }
 
