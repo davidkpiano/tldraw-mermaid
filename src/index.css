@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('tldraw/tldraw.css');
+
+body {
+	font-family: 'Inter', sans-serif;
+	overscroll-behavior: none;
+}
+
+/* Import trigger button */
+.import-trigger {
+	position: absolute;
+	bottom: 12px;
+	right: 12px;
+	z-index: 1000;
+	pointer-events: auto;
+	padding: 8px 20px;
+	background: #18181b;
+	color: white;
+	border: none;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	font-family: 'Inter', sans-serif;
+	cursor: pointer;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+	transition: background 0.15s, transform 0.1s;
+}
+
+.import-trigger:hover {
+	background: #27272a;
+	transform: scale(1.02);
+}
+
+.import-trigger:active {
+	transform: scale(0.98);
+}
+
+/* Dialog overlay */
+.import-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	pointer-events: auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(0, 0, 0, 0.4);
+	backdrop-filter: blur(4px);
+}
+
+.import-dialog {
+	background: white;
+	border-radius: 12px;
+	width: 560px;
+	max-width: 90vw;
+	max-height: 90vh;
+	overflow: auto;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+	padding: 24px;
+	font-family: 'Inter', sans-serif;
+}
+
+.import-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 16px;
+}
+
+.import-header h2 {
+	font-size: 18px;
+	font-weight: 700;
+	margin: 0;
+	color: #18181b;
+}
+
+.import-close {
+	background: none;
+	border: none;
+	font-size: 24px;
+	color: #71717a;
+	cursor: pointer;
+	padding: 0 4px;
+	line-height: 1;
+}
+
+.import-close:hover {
+	color: #18181b;
+}
+
+/* Example buttons */
+.import-examples {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.import-example-btn {
+	padding: 5px 12px;
+	border: 1px solid #e4e4e7;
+	border-radius: 6px;
+	background: #fafafa;
+	font-size: 12px;
+	font-weight: 500;
+	font-family: 'Inter', sans-serif;
+	color: #3f3f46;
+	cursor: pointer;
+	transition: all 0.15s;
+}
+
+.import-example-btn:hover {
+	background: #f4f4f5;
+	border-color: #a1a1aa;
+}
+
+/* Textarea */
+.import-textarea {
+	width: 100%;
+	min-height: 240px;
+	padding: 12px;
+	border: 1px solid #e4e4e7;
+	border-radius: 8px;
+	font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #18181b;
+	background: #fafafa;
+	resize: vertical;
+	box-sizing: border-box;
+	outline: none;
+	transition: border-color 0.15s;
+}
+
+.import-textarea:focus {
+	border-color: #3b82f6;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.import-textarea::placeholder {
+	color: #a1a1aa;
+}
+
+/* Detected type badge */
+.import-detected {
+	margin-top: 8px;
+	font-size: 12px;
+	color: #3f3f46;
+}
+
+.import-detected strong {
+	color: #2563eb;
+}
+
+/* Error message */
+.import-error {
+	margin-top: 8px;
+	padding: 8px 12px;
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	border-radius: 6px;
+	color: #dc2626;
+	font-size: 13px;
+}
+
+/* Action buttons */
+.import-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.import-cancel {
+	padding: 8px 16px;
+	border: 1px solid #e4e4e7;
+	border-radius: 8px;
+	background: white;
+	font-size: 13px;
+	font-weight: 500;
+	font-family: 'Inter', sans-serif;
+	color: #3f3f46;
+	cursor: pointer;
+}
+
+.import-cancel:hover {
+	background: #f4f4f5;
+}
+
+.import-submit {
+	padding: 8px 20px;
+	border: none;
+	border-radius: 8px;
+	background: #18181b;
+	color: white;
+	font-size: 13px;
+	font-weight: 600;
+	font-family: 'Inter', sans-serif;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.import-submit:hover {
+	background: #27272a;
+}
+
+.import-submit:disabled {
+	background: #a1a1aa;
+	cursor: not-allowed;
+}
