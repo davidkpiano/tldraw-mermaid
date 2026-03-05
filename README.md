@@ -11,7 +11,7 @@ Mermaid text
   → tldraw Editor API           (create shapes + bindings)
 ```
 
-### Parsing (`src/lib/parseMermaid.ts`)
+### Parsing ([`src/lib/parseMermaid.ts`](src/lib/parseMermaid.ts))
 
 `parseMermaid(input)` detects the diagram type from the first line and delegates to the corresponding `@statelyai/graph` converter:
 
@@ -27,7 +27,7 @@ Mermaid text
 
 All return a `Graph` with typed `nodes[]` and `edges[]`.
 
-### Layout (`src/lib/elkLayout.ts`)
+### Layout ([`src/lib/elkLayout.ts`](src/lib/elkLayout.ts))
 
 **Most diagrams** use ELK's layered algorithm (`elkjs`):
 
@@ -42,7 +42,7 @@ const result = await elk.layout(elkGraph); // nodes get x, y
 - Mindmaps use ELK's `mrtree` algorithm instead of `layered`
 - Sequence diagrams skip ELK entirely — custom layout places actors in columns with lifelines and stacks messages vertically
 
-### Rendering to tldraw (`src/lib/renderToTldraw.ts`)
+### Rendering to tldraw ([`src/lib/renderToTldraw.ts`](src/lib/renderToTldraw.ts))
 
 Nodes become `geo` shapes. The graph node `shape` maps to tldraw geo types:
 
@@ -62,7 +62,7 @@ Edges become `arrow` shapes with `bindings` connecting them to source/target nod
 - ER diagram: cardinality labels rendered on the arrow
 - Sequence: `stroke` solid/dotted + `arrowType` filled/open
 
-### Sequence diagram renderer (`src/lib/renderSequence.ts`)
+### Sequence diagram renderer ([`src/lib/renderSequence.ts`](src/lib/renderSequence.ts))
 
 Separate from the generic renderer. Algorithm:
 
